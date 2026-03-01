@@ -102,6 +102,8 @@ class ProductService:
                 line += f" | Catégorie: {p.category}"
             if p.price:
                 line += f" | Prix: {p.price}€"
+            if p.description:
+                line += f" | {p.description}"
             lines.append(line)
 
         return "\n".join(lines)
@@ -120,6 +122,7 @@ class ProductService:
             conditions.append(Product.designation.ilike(pattern))
             conditions.append(Product.category.ilike(pattern))
             conditions.append(Product.code.ilike(pattern))
+            conditions.append(Product.description.ilike(pattern))
 
         if not conditions:
             return []
